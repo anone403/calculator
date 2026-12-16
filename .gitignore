@@ -1,0 +1,9 @@
+# Folder dependency tidak perlu diunggah ke GitHub
+node_modules/
+
+# Folder hasil laporan coverage (jika digunakan)
+coverage/
+
+# File sistem operasi
+.DS_Store
+Thumbs.db

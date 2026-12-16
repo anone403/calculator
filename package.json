@@ -1,0 +1,25 @@
+{
+  "name": "calculator-project",
+  "version": "1.0.0",
+  "description": "Aplikasi kalkulator sederhana dengan automated testing (Jest) dan CI/CD (GitHub Actions)",
+  "main": "src/kalkulator.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "keywords": [
+    "kalkulator",
+    "jest",
+    "automated-testing",
+    "github-actions"
+  ],
+  "author": "Mahasiswa",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

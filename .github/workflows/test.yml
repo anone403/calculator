@@ -1,0 +1,46 @@
+# =====================================================
+# .github/workflows/test.yml
+# Konfigurasi GitHub Actions untuk menjalankan
+# automated testing (Jest) secara otomatis.
+#
+# Workflow ini berjalan otomatis ketika:
+#   1. Ada push ke repository.
+#   2. Ada pull request ke repository.
+#
+# Status workflow (berhasil/gagal) mengikuti hasil
+# pengujian Jest pada langkah terakhir.
+# =====================================================
+
+name: Automated Testing
+
+on: [push, pull_request]
+
+jobs:
+  jalankan-test:
+    name: Jalankan Automated Testing (Jest)
+    runs-on: ubuntu-latest
+
+    steps:
+      # Langkah 1: mengambil (checkout) kode dari repository
+      - name: Ambil kode dari repository
+        uses: actions/checkout@v4
+
+      # Langkah 2: memasang Node.js versi 20 (versi LTS)
+      - name: Pasang Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # Langkah 3: memasang dependency sesuai package-lock.json.
+      # npm ci dipilih karena memasang dependency dengan versi
+      # yang sama persis seperti yang tercatat di package-lock.json.
+      - name: Instal dependency dari package-lock.json
+        run: npm ci
+
+      # Langkah 4: menjalankan seluruh automated test dengan Jest.
+      # Status workflow otomatis menjadi:
+      #   - BERHASIL (hijau)  jika semua test lulus,
+      #   - GAGAL    (merah)  jika ada test yang tidak lulus.
+      - name: Jalankan automated testing dengan Jest
+        run: npm test
