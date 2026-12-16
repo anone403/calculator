@@ -59,10 +59,10 @@ function validasiInput(a, b) {
   return { angkaA, angkaB };
 }
 
-// Fungsi penjumlahan
+// Fungsi penjumlahan (SIMULASI KESALAHAN)
 function hitungPenjumlahan(a, b) {
   const { angkaA, angkaB } = validasiInput(a, b);
-  return angkaA + angkaB;
+  return angkaA - angkaB; // Sengaja salah untuk simulasi testing
 }
 
 // Fungsi pengurangan
